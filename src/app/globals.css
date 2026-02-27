@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ─── StreamStack Brand Tokens ─── */
+/* Tailwind v4 uses @theme to define design tokens directly in CSS.
+   These become usable as Tailwind classes: bg-ss-bg, text-ss-primary, etc. */
+
+@theme inline {
+  /* Brand palette */
+  --color-ss-bg: var(--ss-bg);
+  --color-ss-surface: var(--ss-surface);
+  --color-ss-primary: var(--ss-primary);
+  --color-ss-primary-hover: var(--ss-primary-hover);
+  --color-ss-accent: var(--ss-accent);
+  --color-ss-accent-hover: var(--ss-accent-hover);
+  --color-ss-text: var(--ss-text);
+  --color-ss-text-muted: var(--ss-text-muted);
+  --color-ss-border: var(--ss-border);
+  --color-ss-card: var(--ss-card);
+  --color-ss-overlay: var(--ss-overlay);
+  --color-ss-success: #22c55e;
+  --color-ss-error: #ef4444;
+  --color-ss-warning: #f59e0b;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+/* ─── Dark Theme (Default) ─── */
+:root,
+.dark {
+  --ss-bg: #0a0a0f;
+  --ss-surface: #141420;
+  --ss-primary: #7c3aed;       /* Vibrant purple - StreamStack signature */
+  --ss-primary-hover: #6d28d9;
+  --ss-accent: #06b6d4;        /* Cyan accent for CTAs */
+  --ss-accent-hover: #0891b2;
+  --ss-text: #f1f1f4;
+  --ss-text-muted: #9ca3af;
+  --ss-border: #27273a;
+  --ss-card: #1a1a2e;
+  --ss-overlay: rgba(0, 0, 0, 0.7);
+}
+
+/* ─── Light Theme ─── */
+.light {
+  --ss-bg: #f8f8fc;
+  --ss-surface: #ffffff;
+  --ss-primary: #7c3aed;
+  --ss-primary-hover: #6d28d9;
+  --ss-accent: #0891b2;
+  --ss-accent-hover: #0e7490;
+  --ss-text: #1a1a2e;
+  --ss-text-muted: #6b7280;
+  --ss-border: #e5e7eb;
+  --ss-card: #ffffff;
+  --ss-overlay: rgba(0, 0, 0, 0.5);
+}
+
+/* ─── Base Styles ─── */
+body {
+  background-color: var(--ss-bg);
+  color: var(--ss-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth color transitions when toggling theme */
+*,
+*::before,
+*::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hide scrollbar for horizontal rows (Content Cards) */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom gradient overlay for hero banners */
+.hero-gradient {
+  background: linear-gradient(
+    to top,
+    var(--ss-bg) 0%,
+    rgba(10, 10, 15, 0.8) 40%,
+    transparent 100%
+  );
+}
+
+/* Focus ring for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--ss-primary);
+  outline-offset: 2px;
+}
